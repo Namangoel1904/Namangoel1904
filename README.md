@@ -19,6 +19,6 @@
 name: Naman
 role: Web and Android application developer
 current_focus: Building scalable web apps & AI tooling
-```
 ask_me_about: [TypeScript, React, Distributed Systems, Docker]
 fun_fact: "I debug faster after my second espresso ☕"
+```
