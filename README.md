@@ -10,18 +10,18 @@
 
   <br/>
 
-  <!-- SOCIAL & PORTFOLIO HUD BADGES (Update your URLs here) -->
+  <!-- SOCIAL & PORTFOLIO HUD BADGES -->
   <p align="center">
-    <a href="https://in.linkedin.com/in/naman-goel-iitm" target="_blank">
+    <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank">
       <img src="https://img.shields.io/badge/LINKEDIN-0D1117?style=for-the-badge&logo=linkedin&logoColor=00F7FF&labelColor=FF007F" alt="LinkedIn" />
     </a>
-    <a href="https://namangoel.framer.website/" target="_blank">
+    <a href="https://YOUR_PORTFOLIO_URL" target="_blank">
       <img src="https://img.shields.io/badge/PORTFOLIO-0D1117?style=for-the-badge&logo=vercel&logoColor=00F7FF&labelColor=7928CA" alt="Portfolio" />
     </a>
-    <a href="https://www.youtube.com/@beingnotified21" target="_blank">
-      <img src="https://img.shields.io/badge/Y_%2F_YOUTUBE-FF0000?style=for-the-badge&logo=y&logoColor=FF0000&labelColor=212121" alt="Y" />
+    <a href="https://youtube.com/@BeingNotified" target="_blank">
+      <img src="https://img.shields.io/badge/YOUTUBE-0D1117?style=for-the-badge&logo=youtube&logoColor=FFFFFF&labelColor=FF0000" alt="YouTube" />
     </a>
-    <a href="mailto:naman.goel1904@gmail.com">
+    <a href="mailto:YOUR_EMAIL@gmail.com">
       <img src="https://img.shields.io/badge/CONTACT_ME-0D1117?style=for-the-badge&logo=gmail&logoColor=00F7FF&labelColor=7928CA" alt="Email" />
     </a>
     <img src="https://komarev.com/ghpvc/?username=Namangoel1904&label=PROFILE+VIEWS&color=00F7FF&style=for-the-badge&labelColor=0D1117" alt="Profile Views" />
@@ -76,24 +76,22 @@ status: "Building high-throughput data systems & shipping real-time applications
 ### 📊 `>_ ./run-telemetry.sh --live`
 
 <div align="center">
-  <!-- TROPHY RACK -->
-  <img width="100%" src="https://github-profile-trophy.vercel.app/?username=Namangoel1904&theme=radical&no-frame=true&no-bg=true&margin-w=10&row=1&column=7" alt="GitHub Trophies" />
+
+  <!-- FULL-WIDTH CONTRIBUTION SPLINE GRAPH (High-Availability Server) -->
+  <img width="98%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Namangoel1904&theme=radical" alt="Profile Telemetry" />
+
   <br/><br/>
 
-  <!-- STATS & STREAK CARDS -->
-  <img height="175em" src="https://github-readme-stats.vercel.app/api?username=Namangoel1904&show_icons=true&theme=radical&include_all_commits=true&count_private=true&hide_border=true&bg_color=0D1117&title_color=00F7FF&icon_color=FF007F&text_color=C9D1D9" alt="GitHub Stats" />
+  <!-- STATS & STREAK CARDS (Fixed Commit Fetch Timeout) -->
+  <img height="175em" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Namangoel1904&theme=radical" alt="GitHub Stats" />
   <img height="175em" src="https://streak-stats.demolab.com?user=Namangoel1904&theme=radical&hide_border=true&background=0D1117&ring=00F7FF&fire=FF007F&currStreakLabel=00F7FF" alt="GitHub Streak" />
   
-  <br/>
+  <br/><br/>
 
   <!-- TOP LANGUAGES & COMMITS BY HOUR -->
   <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Namangoel1904&layout=compact&langs_count=8&theme=radical&hide_border=true&bg_color=0D1117&title_color=00F7FF&text_color=C9D1D9" alt="Top Languages" />
   <img height="165em" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Namangoel1904&theme=radical&utcOffset=5.5" alt="Productive Time" />
 
-  <br/><br/>
-
-  <!-- NEON ACTIVITY SPLINE GRAPH -->
-  <img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=Namangoel1904&bg_color=0D1117&color=00F7FF&line=FF007F&point=00F7FF&area=true&area_color=7928CA&hide_border=true" alt="Activity Graph" />
 </div>
 
 ---
@@ -109,11 +107,7 @@ status: "Building high-throughput data systems & shipping real-time applications
 ### 🐍 `>_ execute --contribution-snake`
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Namangoel1904/Namangoel1904/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Namangoel1904/Namangoel1904/output/github-contribution-grid-snake.svg" />
-    <img width="100%" alt="github-snake" src="https://raw.githubusercontent.com/Namangoel1904/Namangoel1904/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
+  <img width="100%" alt="github-snake" src="https://raw.githubusercontent.com/Namangoel1904/Namangoel1904/output/github-contribution-grid-snake-dark.svg" />
 </div>
 
 <!-- NEON WAVING FOOTER -->
