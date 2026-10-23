@@ -19,7 +19,7 @@
       <img src="https://img.shields.io/badge/PORTFOLIO-0D1117?style=for-the-badge&logo=vercel&logoColor=00F7FF&labelColor=7928CA" alt="Portfolio" />
     </a>
     <a href="https://www.youtube.com/@beingnotified21" target="_blank">
-      <img src="https://img.shields.io/badge/Y_%2F_YOUTUBE-0D1117?style=for-the-badge&logo=y&logoColor=FF0000&labelColor=212121" alt="Y" />
+      <img src="https://img.shields.io/badge/Y_%2F_YOUTUBE-FF0000?style=for-the-badge&logo=y&logoColor=FF0000&labelColor=212121" alt="Y" />
     </a>
     <a href="mailto:naman.goel1904@gmail.com">
       <img src="https://img.shields.io/badge/CONTACT_ME-0D1117?style=for-the-badge&logo=gmail&logoColor=00F7FF&labelColor=7928CA" alt="Email" />
