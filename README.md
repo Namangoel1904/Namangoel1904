@@ -92,6 +92,11 @@ infrastructure:     [Linux, Docker, Cloudflare Workers, Tailscale, Termux, GitHu
   </picture>
 </div>
 
+<br />
+
+<!-- YEARS:START -->
+<!-- YEARS:END -->
+
 ---
 
 ### Live Activity Log
