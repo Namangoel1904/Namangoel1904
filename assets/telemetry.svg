@@ -1,0 +1,39 @@
+<svg width="900" height="208" viewBox="0 0 900 208" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bg { fill: #0C0E12; }
+    .border { stroke: #22262E; stroke-width: 1; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .tag { fill: #6B7280; font-size: 11px; letter-spacing: 0.12em; }
+    .label { fill: #6B7280; font-size: 10px; letter-spacing: 0.08em; }
+    .val { fill: #F3F4F6; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .val-accent { fill: #4ADE80; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .lang-name { fill: #D1D5DB; font-size: 11px; }
+    .lang-pct { fill: #6B7280; font-size: 11px; }
+  </style>
+
+  <defs>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#1C2028" />
+    </pattern>
+    <clipPath id="bar-clip">
+      <rect x="36" y="156" width="828" height="8" rx="4" />
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="207" rx="10" class="bg border" />
+  <rect x="1" y="1" width="898" height="206" rx="10" fill="url(#dots)" />
+
+  <text x="36" y="34" class="mono tag">TELEMETRY // LIVE METRICS</text>
+  <text x="864" y="34" text-anchor="end" class="mono tag">SYNCED 2026-12-24 UTC</text>
+  <line x1="36" y1="48" x2="864" y2="48" stroke="#1E222A" stroke-width="1" />
+
+  <rect x="36" y="62" width="195" height="62" rx="6" fill="#13161C" stroke="#222730" /><text x="52" y="94" class="sans val-accent">174</text><text x="52" y="113" class="mono label">CONTRIBUTIONS (1Y)</text><rect x="247" y="62" width="195" height="62" rx="6" fill="#13161C" stroke="#222730" /><text x="263" y="94" class="sans val">2</text><text x="263" y="113" class="mono label">MERGED PRS</text><rect x="458" y="62" width="195" height="62" rx="6" fill="#13161C" stroke="#222730" /><text x="474" y="94" class="sans val">7</text><text x="474" y="113" class="mono label">PUBLIC STARS</text><rect x="669" y="62" width="195" height="62" rx="6" fill="#13161C" stroke="#222730" /><text x="685" y="94" class="sans val">42</text><text x="685" y="113" class="mono label">PUBLIC REPOS</text>
+
+  <text x="36" y="146" class="mono label">TOP LANGUAGES (NON-FORK PUBLIC REPOS)</text>
+  <rect x="36" y="156" width="828" height="8" rx="4" fill="#181C22" />
+  <g clip-path="url(#bar-clip)">
+    <rect x="36.00" y="156" width="620.63" height="8" fill="#3572A5" /><rect x="656.63" y="156" width="97.34" height="8" fill="#f1e05a" /><rect x="753.98" y="156" width="72.45" height="8" fill="#3178c6" /><rect x="826.43" y="156" width="30.99" height="8" fill="#ffcc33" /><rect x="857.42" y="156" width="6.58" height="8" fill="#e34c26" />
+  </g>
+  <circle cx="40" cy="182" r="3.5" fill="#3572A5" /><text x="50" y="186" class="mono lang-name">Python <tspan class="lang-pct">75.0%</tspan></text><circle cx="208" cy="182" r="3.5" fill="#f1e05a" /><text x="218" y="186" class="mono lang-name">JavaScript <tspan class="lang-pct">11.8%</tspan></text><circle cx="376" cy="182" r="3.5" fill="#3178c6" /><text x="386" y="186" class="mono lang-name">TypeScript <tspan class="lang-pct">8.8%</tspan></text><circle cx="544" cy="182" r="3.5" fill="#ffcc33" /><text x="554" y="186" class="mono lang-name">Fluent <tspan class="lang-pct">3.7%</tspan></text><circle cx="712" cy="182" r="3.5" fill="#e34c26" /><text x="722" y="186" class="mono lang-name">HTML <tspan class="lang-pct">0.8%</tspan></text>
+</svg>
