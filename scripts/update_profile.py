@@ -38,6 +38,37 @@ query($login: String!) {
 }
 """
 
+THEMES = {
+    "dark": {
+        "bg": "#0C0E12",
+        "border": "#22262E",
+        "dots": "#1C2028",
+        "divider": "#1E222A",
+        "card_bg": "#13161C",
+        "card_border": "#222730",
+        "bar_bg": "#181C22",
+        "tag": "#6B7280",
+        "val": "#F3F4F6",
+        "accent": "#4ADE80",
+        "lang_name": "#D1D5DB",
+        "lang_pct": "#6B7280",
+    },
+    "light": {
+        "bg": "#F8F9FA",
+        "border": "#D0D7DE",
+        "dots": "#DCE2E8",
+        "divider": "#E5E9EF",
+        "card_bg": "#FFFFFF",
+        "card_border": "#D8DEE4",
+        "bar_bg": "#E5E9EF",
+        "tag": "#6B7280",
+        "val": "#111827",
+        "accent": "#16A34A",
+        "lang_name": "#1F2937",
+        "lang_pct": "#6B7280",
+    },
+}
+
 
 def fetch_graphql():
     payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": USER}}).encode()
@@ -57,27 +88,26 @@ def fetch_graphql():
     return data["data"]["user"]
 
 
-def build_telemetry_svg(user_data):
+def build_telemetry_svg(user_data, theme="dark"):
+    t = THEMES[theme]
     contributions = user_data["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     merged_prs = user_data["pullRequests"]["totalCount"]
     repos = user_data["repositories"]
     public_repos = repos["totalCount"]
     total_stars = sum(r["stargazerCount"] for r in repos["nodes"])
 
-    # Aggregate language bytes across owned non-fork public repos
     lang_bytes = {}
     lang_colors = {}
     for repo in repos["nodes"]:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
-            color = edge["node"]["color"] or "#6B7686"
+            color = edge["node"]["color"] or t["tag"]
             lang_bytes[name] = lang_bytes.get(name, 0) + edge["size"]
             lang_colors[name] = color
 
     top_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:5]
     total_bytes = sum(size for _, size in top_langs)
 
-    # Build segmented language bar and legend
     bar_width = 828.0
     bar_segments = []
     legend_items = []
@@ -112,31 +142,31 @@ def build_telemetry_svg(user_data):
 
     stat_cards = []
     for idx, (val, label) in enumerate(metrics):
-        x = 36 + idx * 211  # 4 cards * 195px + 3 gaps * 16px = 828px
+        x = 36 + idx * 211
         accent_class = "val-accent" if idx == 0 else "val"
         stat_cards.append(
-            f'<rect x="{x}" y="62" width="195" height="62" rx="6" fill="#13161B" stroke="#1F242B" />'
+            f'<rect x="{x}" y="62" width="195" height="62" rx="6" fill="{t["card_bg"]}" stroke="{t["card_border"]}" />'
             f'<text x="{x + 16}" y="94" class="sans {accent_class}">{val}</text>'
             f'<text x="{x + 16}" y="113" class="mono label">{label}</text>'
         )
 
     return f"""<svg width="900" height="208" viewBox="0 0 900 208" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    .bg {{ fill: #0E1013; }}
-    .border {{ stroke: #22262C; stroke-width: 1; }}
+    .bg {{ fill: {t["bg"]}; }}
+    .border {{ stroke: {t["border"]}; stroke-width: 1; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
     .sans {{ font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }}
-    .tag {{ fill: #6B7686; font-size: 11px; letter-spacing: 0.12em; }}
-    .label {{ fill: #6B7686; font-size: 10px; letter-spacing: 0.08em; }}
-    .val {{ fill: #F2F4F7; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }}
-    .val-accent {{ fill: #4ADE80; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }}
-    .lang-name {{ fill: #C9D1D9; font-size: 11px; }}
-    .lang-pct {{ fill: #6B7686; font-size: 11px; }}
+    .tag {{ fill: {t["tag"]}; font-size: 11px; letter-spacing: 0.12em; }}
+    .label {{ fill: {t["tag"]}; font-size: 10px; letter-spacing: 0.08em; }}
+    .val {{ fill: {t["val"]}; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }}
+    .val-accent {{ fill: {t["accent"]}; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }}
+    .lang-name {{ fill: {t["lang_name"]}; font-size: 11px; }}
+    .lang-pct {{ fill: {t["lang_pct"]}; font-size: 11px; }}
   </style>
 
   <defs>
     <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#1C2026" />
+      <circle cx="2" cy="2" r="0.9" fill="{t["dots"]}" />
     </pattern>
     <clipPath id="bar-clip">
       <rect x="36" y="156" width="828" height="8" rx="4" />
@@ -146,17 +176,14 @@ def build_telemetry_svg(user_data):
   <rect x="0.5" y="0.5" width="899" height="207" rx="10" class="bg border" />
   <rect x="1" y="1" width="898" height="206" rx="10" fill="url(#dots)" />
 
-  <!-- Header -->
   <text x="36" y="34" class="mono tag">TELEMETRY // LIVE METRICS</text>
   <text x="864" y="34" text-anchor="end" class="mono tag">SYNCED {synced_date}</text>
-  <line x1="36" y1="48" x2="864" y2="48" stroke="#1E2228" stroke-width="1" />
+  <line x1="36" y1="48" x2="864" y2="48" stroke="{t["divider"]}" stroke-width="1" />
 
-  <!-- Stat Grid -->
   {"".join(stat_cards)}
 
-  <!-- Language Distribution -->
   <text x="36" y="146" class="mono label">TOP LANGUAGES (NON-FORK PUBLIC REPOS)</text>
-  <rect x="36" y="156" width="828" height="8" rx="4" fill="#181C22" />
+  <rect x="36" y="156" width="828" height="8" rx="4" fill="{t["bar_bg"]}" />
   <g clip-path="url(#bar-clip)">
     {"".join(bar_segments)}
   </g>
@@ -219,9 +246,13 @@ def update_activity_log():
 def main():
     os.makedirs("assets", exist_ok=True)
     user_data = fetch_graphql()
-    svg = build_telemetry_svg(user_data)
+
     with open("assets/telemetry.svg", "w", encoding="utf-8") as f:
-        f.write(svg)
+        f.write(build_telemetry_svg(user_data, theme="dark"))
+
+    with open("assets/telemetry-light.svg", "w", encoding="utf-8") as f:
+        f.write(build_telemetry_svg(user_data, theme="light"))
+
     update_activity_log()
 
 
