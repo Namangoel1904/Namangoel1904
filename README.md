@@ -95,6 +95,20 @@ infrastructure:     [Linux, Docker, Cloudflare Workers, Tailscale, Termux, GitHu
 <br />
 
 <!-- YEARS:START -->
+<details>
+<summary><strong>View yearly contribution history</strong></summary>
+
+```text
+2026  █████████████████░░░░░░░  169 contributions
+2025  █████████████████████░░░  210 contributions
+2024  ████████████████████████  243 contributions
+2023  ░░░░░░░░░░░░░░░░░░░░░░░░  0 contributions
+2022  █░░░░░░░░░░░░░░░░░░░░░░░  11 contributions
+────────────────────────────────────────────────────
+TOTAL                           633 contributions
+```
+
+</details>
 <!-- YEARS:END -->
 
 ---
@@ -104,10 +118,10 @@ infrastructure:     [Linux, Docker, Cloudflare Workers, Tailscale, Termux, GitHu
 <!-- PULSE:START -->
 ```text
 2026-12-24  PR #79747 OPENED in apache/airflow
-2026-12-18  PUSH    Namangoel1904/SGFL (0 commits)
-2026-12-18  PUSH    Namangoel1904/SGFL (0 commits)
-2026-12-11  PUSH    Namangoel1904/TopTap (0 commits)
-2026-12-11  PUSH    Namangoel1904/TopTap (0 commits)
+2026-12-18  PUSH    Namangoel1904/SGFL (main)
+2026-12-11  PUSH    Namangoel1904/TopTap (main)
+2026-12-10  PUSH    Namangoel1904/TopTap (main)
+2026-11-23  PUSH    Namangoel1904/Skills-Letter (main)
 ```
 <!-- PULSE:END -->
 
