@@ -1,0 +1,34 @@
+<svg width="360" height="200" viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <rect x="0.5" y="0.5" width="359" height="199" rx="8" fill="#F8F9FA" stroke="#D0D7DE" />
+  <text x="18" y="26" class="mono" fill="#6B7280" font-size="9.5" letter-spacing="0.12em">ANDROID · KOTLIN</text>
+  <rect x="244" y="14" width="98" height="18" rx="4" fill="#F3E8FF" stroke="#DDD6FE" />
+  <text x="293" y="26" text-anchor="middle" class="mono" fill="#7C3AED" font-size="9">3K+ DOWNLOADS</text>
+
+  
+  <rect x="128" y="42" width="104" height="148" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+  <rect x="164" y="49" width="32" height="4" rx="2" fill="#CBD5E1" />
+
+  
+  <rect x="138" y="62" width="84" height="32" rx="5" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="0.9" />
+  <circle cx="152" cy="78" r="7" fill="#7C3AED" opacity="0.15" />
+  <circle cx="152" cy="78" r="3" fill="#7C3AED" />
+  <rect x="165" y="72" width="46" height="4.5" rx="2" fill="#374151" />
+  <rect x="165" y="81" width="32" height="4" rx="2" fill="#9CA3AF" />
+
+  <rect x="138" y="102" width="39" height="34" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+  <rect x="183" y="102" width="39" height="34" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+  <rect x="145" y="112" width="24" height="4" rx="2" fill="#7C3AED" opacity="0.7" />
+  <rect x="190" y="112" width="24" height="4" rx="2" fill="#16A34A" opacity="0.75" />
+
+  <rect x="138" y="144" width="84" height="24" rx="5" fill="#F8FAFC" stroke="#E2E8F0" />
+  <rect x="146" y="154" width="54" height="4" rx="2" fill="#94A3B8" />
+
+  
+  <text x="18" y="96" class="mono" fill="#374151" font-size="9">PLAY STORE</text>
+  <text x="18" y="110" class="mono" fill="#6B7280" font-size="8.5">PRODUCTION</text>
+  <text x="342" y="96" text-anchor="end" class="mono" fill="#374151" font-size="9">REST + NATIVE</text>
+  <text x="342" y="110" text-anchor="end" class="mono" fill="#6B7280" font-size="8.5">ANDROID SDK</text>
+</svg>
