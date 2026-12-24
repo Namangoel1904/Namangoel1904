@@ -78,3 +78,33 @@ web_and_fullstack:  [TypeScript, JavaScript, React, Next.js, Node.js, Fastify, W
 mobile_and_android: [Kotlin, Jetpack Compose, Android SDK, Agora SDK, Room, WorkManager]
 data_and_ai:        [Python, SQL, PySpark, Databricks, Microsoft Fabric, Azure Data Factory, Apache Kafka, Ollama, MCP]
 infrastructure:     [Linux, Docker, Cloudflare Workers, Tailscale, Termux, GitHub Actions, GCP]
+```
+
+---
+
+### Telemetry
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+    <img alt="Live GitHub Telemetry" src="./assets/telemetry.svg" width="100%" />
+  </picture>
+</div>
+
+---
+
+### Live Activity Log
+
+<!-- PULSE:START -->
+```text
+[awaiting first workflow run...]
+```
+<!-- PULSE:END -->
+
+---
+
+### Elsewhere
+
+<!-- EDIT: Replace these placeholder links with your real profile URLs -->
+`YouTube` [Being Notified](https://youtube.com/@YOUR_HANDLE) &nbsp;·&nbsp; `LinkedIn` [Naman Goel](https://linkedin.com/in/YOUR_HANDLE) &nbsp;·&nbsp; `Web` [winddrop.app](https://winddrop.app)
