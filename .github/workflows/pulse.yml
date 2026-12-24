@@ -1,1 +1,31 @@
+name: Update Profile Pulse & Telemetry
 
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate telemetry SVGs and update activity log
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_profile.py
+
+      - name: Commit changes if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet README.md assets/telemetry.svg assets/telemetry-light.svg || (
+            git add README.md assets/telemetry.svg assets/telemetry-light.svg
+            git commit -m "chore: sync telemetry & activity pulse"
+            git push
+          )
