@@ -8,10 +8,11 @@ from datetime import datetime, timezone
 USER = "Namangoel1904"
 TOKEN = os.environ["GITHUB_TOKEN"]
 
-GRAPHQL_QUERY = """
+BASE_QUERY = """
 query($login: String!) {
   user(login: $login) {
     contributionsCollection {
+      contributionYears
       contributionCalendar {
         totalContributions
       }
@@ -70,8 +71,8 @@ THEMES = {
 }
 
 
-def fetch_graphql():
-    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": USER}}).encode()
+def run_graphql(query, variables):
+    payload = json.dumps({"query": query, "variables": variables}).encode()
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -88,9 +89,22 @@ def fetch_graphql():
     return data["data"]["user"]
 
 
-def build_telemetry_svg(user_data, theme="dark"):
+def fetch_yearly_contributions(years):
+    if not years:
+        return {}
+    aliases = []
+    for y in years:
+        aliases.append(
+            f'y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
+            f"{{ contributionCalendar {{ totalContributions }} }}"
+        )
+    query = f"query($login: String!) {{ user(login:$login) {{ {' '.join(aliases)} }} }}"
+    res = run_graphql(query, {"login": USER})
+    return {y: res[f"y{y}"]["contributionCalendar"]["totalContributions"] for y in years}
+
+
+def build_telemetry_svg(user_data, total_all_time, theme="dark"):
     t = THEMES[theme]
-    contributions = user_data["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     merged_prs = user_data["pullRequests"]["totalCount"]
     repos = user_data["repositories"]
     public_repos = repos["totalCount"]
@@ -134,7 +148,7 @@ def build_telemetry_svg(user_data, theme="dark"):
     synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
     metrics = [
-        (f"{contributions:,}", "CONTRIBUTIONS (1Y)"),
+        (f"{total_all_time:,}", "ALL-TIME CONTRIBUTIONS"),
         (f"{merged_prs:,}", "MERGED PRS"),
         (f"{total_stars:,}", "PUBLIC STARS"),
         (f"{public_repos:,}", "PUBLIC REPOS"),
@@ -192,7 +206,30 @@ def build_telemetry_svg(user_data, theme="dark"):
 """
 
 
-def update_activity_log():
+def build_yearly_dropdown(yearly_map):
+    max_val = max(yearly_map.values(), default=1) or 1
+    rows = []
+    for year in sorted(yearly_map.keys(), reverse=True):
+        count = yearly_map[year]
+        filled = max(1, round((count / max_val) * 24)) if count > 0 else 0
+        bar = "█" * filled + "░" * (24 - filled)
+        rows.append(f"{year}  {bar}  {count:,} contributions")
+
+    total = sum(yearly_map.values())
+    rows.append("─" * 52)
+    rows.append(f"TOTAL {' ' * 25} {total:,} contributions")
+
+    return (
+        "<details>\n"
+        "<summary><strong>View yearly contribution history</strong></summary>\n\n"
+        "```text\n"
+        + "\n".join(rows)
+        + "\n```\n\n"
+        "</details>"
+    )
+
+
+def fetch_activity_block():
     url = f"https://api.github.com/users/{USER}/events/public"
     req = urllib.request.Request(
         url,
@@ -205,55 +242,75 @@ def update_activity_log():
         events = json.loads(resp.read().decode())
 
     lines = []
+    seen = set()
     for ev in events:
         etype = ev.get("type")
         repo = ev.get("repo", {}).get("name", "")
         if repo == f"{USER}/{USER}":
             continue
         date = ev.get("created_at", "")[:10]
+        payload = ev.get("payload", {})
 
+        line = None
         if etype == "PushEvent":
-            commits = len(ev.get("payload", {}).get("commits", []))
-            lines.append(f"{date}  PUSH    {repo} ({commits} commit{'s' if commits != 1 else ''})")
+            branch = payload.get("ref", "").replace("refs/heads/", "") or "main"
+            key = (date, "PUSH", repo, branch)
+            if key in seen:
+                continue
+            seen.add(key)
+            line = f"{date}  PUSH    {repo} ({branch})"
         elif etype == "PullRequestEvent":
-            action = ev.get("payload", {}).get("action", "")
-            num = ev.get("payload", {}).get("number", "")
-            lines.append(f"{date}  PR #{num:<3} {action.upper()} in {repo}")
+            action = payload.get("action", "")
+            num = payload.get("number", "")
+            line = f"{date}  PR #{num:<5} {action.upper()} in {repo}"
         elif etype == "IssuesEvent":
-            action = ev.get("payload", {}).get("action", "")
-            num = ev.get("payload", {}).get("issue", {}).get("number", "")
-            lines.append(f"{date}  ISSUE   {action.upper()} #{num} in {repo}")
+            action = payload.get("action", "")
+            num = payload.get("issue", {}).get("number", "")
+            line = f"{date}  ISSUE   {action.upper()} #{num} in {repo}"
 
+        if line:
+            lines.append(line)
         if len(lines) >= 5:
             break
 
-    block = "```text\n" + ("\n".join(lines) if lines else "No recent public events.") + "\n```"
+    return "```text\n" + ("\n".join(lines) if lines else "No recent public events.") + "\n```"
+
+
+def main():
+    os.makedirs("assets", exist_ok=True)
+    user_data = run_graphql(BASE_QUERY, {"login": USER})
+
+    years = user_data["contributionsCollection"]["contributionYears"]
+    yearly_map = fetch_yearly_contributions(years)
+    total_all_time = sum(yearly_map.values())
+
+    with open("assets/telemetry.svg", "w", encoding="utf-8") as f:
+        f.write(build_telemetry_svg(user_data, total_all_time, theme="dark"))
+
+    with open("assets/telemetry-light.svg", "w", encoding="utf-8") as f:
+        f.write(build_telemetry_svg(user_data, total_all_time, theme="light"))
+
+    years_block = build_yearly_dropdown(yearly_map)
+    pulse_block = fetch_activity_block()
 
     with open("README.md", "r", encoding="utf-8") as f:
         content = f.read()
 
-    updated = re.sub(
+    content = re.sub(
+        r"<!-- YEARS:START -->.*?<!-- YEARS:END -->",
+        f"<!-- YEARS:START -->\n{years_block}\n<!-- YEARS:END -->",
+        content,
+        flags=re.DOTALL,
+    )
+    content = re.sub(
         r"<!-- PULSE:START -->.*?<!-- PULSE:END -->",
-        f"<!-- PULSE:START -->\n{block}\n<!-- PULSE:END -->",
+        f"<!-- PULSE:START -->\n{pulse_block}\n<!-- PULSE:END -->",
         content,
         flags=re.DOTALL,
     )
 
     with open("README.md", "w", encoding="utf-8") as f:
-        f.write(updated)
-
-
-def main():
-    os.makedirs("assets", exist_ok=True)
-    user_data = fetch_graphql()
-
-    with open("assets/telemetry.svg", "w", encoding="utf-8") as f:
-        f.write(build_telemetry_svg(user_data, theme="dark"))
-
-    with open("assets/telemetry-light.svg", "w", encoding="utf-8") as f:
-        f.write(build_telemetry_svg(user_data, theme="light"))
-
-    update_activity_log()
+        f.write(content)
 
 
 if __name__ == "__main__":
