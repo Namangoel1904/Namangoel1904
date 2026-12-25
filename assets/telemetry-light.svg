@@ -25,7 +25,7 @@
   <rect x="1" y="1" width="898" height="206" rx="10" fill="url(#dots)" />
 
   <text x="36" y="34" class="mono tag">TELEMETRY // LIVE METRICS</text>
-  <text x="864" y="34" text-anchor="end" class="mono tag">SYNCED 2026-12-24 UTC</text>
+  <text x="864" y="34" text-anchor="end" class="mono tag">SYNCED 2026-12-25 UTC</text>
   <line x1="36" y1="48" x2="864" y2="48" stroke="#E5E9EF" stroke-width="1" />
 
   <rect x="36" y="62" width="195" height="62" rx="6" fill="#FFFFFF" stroke="#D8DEE4" /><text x="52" y="94" class="sans val-accent">633</text><text x="52" y="113" class="mono label">ALL-TIME CONTRIBUTIONS</text><rect x="247" y="62" width="195" height="62" rx="6" fill="#FFFFFF" stroke="#D8DEE4" /><text x="263" y="94" class="sans val">2</text><text x="263" y="113" class="mono label">MERGED PRS</text><rect x="458" y="62" width="195" height="62" rx="6" fill="#FFFFFF" stroke="#D8DEE4" /><text x="474" y="94" class="sans val">7</text><text x="474" y="113" class="mono label">PUBLIC STARS</text><rect x="669" y="62" width="195" height="62" rx="6" fill="#FFFFFF" stroke="#D8DEE4" /><text x="685" y="94" class="sans val">43</text><text x="685" y="113" class="mono label">PUBLIC REPOS</text>
